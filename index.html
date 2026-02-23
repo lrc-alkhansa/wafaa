@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الفوازير الرمضانية - عمانيات</title>
+    <style>
+        /* التنسيق الجمالي والخلفية الرمضانية */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), 
+                        url('https://masba7a.com/img/ramadan/desktop/ramadan-background-3.png');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            color: #333;
+        }
+
+        .container {
+            background-color: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+            width: 90%;
+            max-width: 450px;
+            text-align: center;
+            border: 4px solid #d4af37;
+        }
+
+        h2 { color: #8e44ad; margin-bottom: 10px; }
+        .ramadan-icon { font-size: 50px; margin-bottom: 10px; }
+
+        .riddle-box {
+            background: #fff9e6;
+            padding: 20px;
+            border-radius: 15px;
+            border: 1px solid #d4af37;
+            margin: 20px 0;
+            font-size: 22px;
+            line-height: 1.6;
+            color: #2c3e50;
+        }
+
+        .attempts-tag {
+            color: #e74c3c;
+            font-weight: bold;
+            font-size: 16px;
+            display: block;
+            margin-bottom: 15px;
+        }
+
+        input[type="text"] {
+            width: 85%;
+            padding: 15px;
+            border: 2px solid #ddd;
+            border-radius: 12px;
+            font-size: 18px;
+            margin-bottom: 15px;
+            outline: none;
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        input[type="text"]:focus { border-color: #d4af37; }
+
+        button {
+            background-color: #27ae60;
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 12px;
+            font-size: 18px;
+            cursor: pointer;
+            width: 100%;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        button:hover { background-color: #1e8449; }
+        button:disabled { background-color: #bdc3c7; cursor: not-allowed; }
+
+        #message {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 10px;
+            display: none;
+            font-weight: bold;
+            font-size: 18px;
+        }
+        .correct { background-color: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+        .wrong { background-color: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+
+        #nameSection { display: block; }
+        #gameSection { display: none; }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="nameSection">
+        <div class="ramadan-icon">🌙</div>
+        <h2> المسابقة الرمضانية - عمانيات</h2>
+        <p>أهلاً بك غاليتي ، ما هو اسمك الكريم؟</p>
+        <input type="text" id="userName" placeholder="اكتب اسمك هنا...">
+        <button onclick="startApp()">بدء المسابقة</button>
+    </div>
+
+    <div class="container" id="gameSection">
+        <div class="ramadan-icon">🌙✨🌙</div>
+        <h3 id="welcomeMsg" style="color: #2c3e50;"></h3>
+        
+        <div class="riddle-box">
+            إجابة الفزورة رقم 5
+        </div>
+
+        <span class="attempts-tag">المحاولات المتبقية: <span id="lives">5</span></span>
+
+        <input type="text" id="userAnswer" placeholder="أدخل الإجابة هنا...">
+        <button id="sendBtn" onclick="checkAnswer()">إرسال الإجابة</button>
+
+        <div id="message"></div>
+    </div>
+
+    <script>
+        let attempts = 5;
+        // قائمة الإجابات المقبولة (الصحيحة)
+        const correctAnswers = ["المطشش", "مطشش"];
+
+        function startApp() {
+            const name = document.getElementById('userName').value.trim();
+            if (name === "") {
+                alert("لطفاً، اكتب اسمك أولاً");
+                return;
+            }
+            document.getElementById('nameSection').style.display = 'none';
+            document.getElementById('gameSection').style.display = 'block';
+            document.getElementById('welcomeMsg').innerText = `حيّاك الله يا ${name}`;
+        }
+
+        function checkAnswer() {
+            const inputField = document.getElementById('userAnswer');
+            const answer = inputField.value.trim();
+            const msgBox = document.getElementById('message');
+            const livesDisplay = document.getElementById('lives');
+            const btn = document.getElementById('sendBtn');
+
+            if (answer === "") return;
+
+            // التحقق إذا كانت الإجابة موجودة ضمن القائمة الصحيحة
+            if (correctAnswers.includes(answer)) {
+                msgBox.innerText = "بارك الله فيك عزيزتي .. إجابة صحيحة! 🎉";
+                msgBox.className = "correct";
+                msgBox.style.display = "block";
+                endGame();
+            } else {
+                attempts--;
+                livesDisplay.innerText = attempts;
+                
+                if (attempts > 0) {
+                    msgBox.innerText = "للأسف، إجابة غير صحيحة. حاولي مجدداً.";
+                    msgBox.className = "wrong";
+                    msgBox.style.display = "block";
+                } else {
+                    msgBox.innerText = `انتهت محاولاتك لهذا اليوم. نراك غدا في محاولة جديدة مع الفزورة القادمة `;
+                    msgBox.className = "wrong";
+                    msgBox.style.display = "block";
+                    endGame();
+                }
+            }
+            inputField.value = ""; 
+        }
+
+        function endGame() {
+            document.getElementById('userAnswer').disabled = true;
+            document.getElementById('sendBtn').disabled = true;
+        }
+    </script>
+</body>
+</html>
